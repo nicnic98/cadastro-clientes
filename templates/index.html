@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cadastro de Clientes - Envio de Documentos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header class="top">
+      <div class="brand">
+        <div class="titles">
+          <div class="villela">VILLELA</div>
+          <div class="bank">BRASIL BANK</div>
+        </div>
+      </div>
+      <h1 class="title">Envio de Documentos</h1>
+    </header>
+
+    <div class="progress-bar" aria-hidden="true">
+      <div id="step-label">Passo 1 de 3</div>
+      <div class="bar"><div id="bar-fill" style="width:33%"></div></div>
+    </div>
+
+    <form id="cadForm" enctype="multipart/form-data" novalidate>
+      <section id="etapa1" class="etapa">
+        <h2>Dados Pessoais</h2>
+
+        <label for="nome">Nome Completo</label>
+        <input id="nome" name="nome" type="text" placeholder="Digite seu nome completo" required />
+
+        <label for="cpf">CPF</label>
+        <input id="cpf" name="cpf" type="text" placeholder="000.000.000-00" required />
+
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" placeholder="seu@email.com" required />
+
+        <label for="rua">Rua / Logradouro</label>
+        <input id="rua" name="rua" type="text" placeholder="Ex: Av. Paulista" required />
+
+        <label for="numero">Número</label>
+        <input id="numero" name="numero" type="text" placeholder="Ex: 1000" required />
+
+        <label for="complemento">Complemento <small>(opcional)</small></label>
+        <input id="complemento" name="complemento" type="text" placeholder="Apto, bloco, casa" />
+
+        <label for="bairro">Bairro</label>
+        <input id="bairro" name="bairro" type="text" placeholder="Ex: Bela Vista" required />
+
+        <label for="cidade">Cidade</label>
+        <input id="cidade" name="cidade" type="text" placeholder="Ex: São Paulo" required />
+
+        <label for="estado">Estado (UF)</label>
+        <input id="estado" name="estado" type="text" placeholder="Ex: SP" maxlength="2" required />
+
+        <label for="cep">CEP</label>
+        <input id="cep" name="cep" type="text" placeholder="00000-000" required />
+
+        <div class="nota">Seus dados estão protegidos com criptografia de ponta a ponta</div>
+
+        <div class="actions">
+          <button id="btnNext1" type="button" class="primary">Próximo</button>
+        </div>
+      </section>
+
+      <section id="etapa2" class="etapa" style="display:none;">
+        <h2>Envio de Documentos</h2>
+        <p class="sub">Envie fotos ou PDFs nítidos dos seus documentos</p>
+
+        <fieldset class="doc-select" aria-label="Tipo de documento">
+          <legend>Tipo de documento</legend>
+          <label><input type="radio" name="documento_tipo" id="docTypeRG" value="RG" /> RG (frente e verso)</label>
+          <label><input type="radio" name="documento_tipo" id="docTypeCNH" value="CNH" /> CNH</label>
+        </fieldset>
+
+        <div id="rg-block" class="doc-block" style="display:none;">
+          <label for="rgFrente">RG - Frente (obrigatório)</label>
+          <input id="rgFrente" name="rgFrente" type="file" accept=".pdf,image/*" />
+          <img id="preview-rg-frente" class="preview" alt="" style="display:none" />
+
+          <label for="rgVerso">RG - Verso (obrigatório)</label>
+          <input id="rgVerso" name="rgVerso" type="file" accept=".pdf,image/*" />
+          <img id="preview-rg-verso" class="preview" alt="" style="display:none" />
+        </div>
+
+        <div id="cnh-block" class="doc-block" style="display:none;">
+          <label for="cnhArquivo">CNH (obrigatório)</label>
+          <input id="cnhArquivo" name="cnhArquivo" type="file" accept=".pdf,image/*" />
+          <img id="preview-cnh" class="preview" alt="" style="display:none" />
+        </div>
+
+        <label>CPF (arquivo) <small>(opcional)</small></label>
+        <input id="cpfArquivo" name="cpfArquivo" type="file" accept=".pdf,image/*" />
+        <img id="preview-cpf" class="preview" alt="" style="display:none" />
+
+        <label>Comprovante de Residência (obrigatório)</label>
+        <input id="comprovanteArquivo" name="comprovanteArquivo" type="file" accept=".pdf,image/*" />
+        <img id="preview-comprovante" class="preview" alt="" style="display:none" />
+
+        <div id="upload-feedback" class="feedback" style="display:none;"></div>
+
+        <div class="dicas">
+          <strong>Dicas para envio</strong>
+          <ul>
+            <li>Certifique-se de que todos os dados estão visíveis</li>
+            <li>Use boa iluminação e evite sombras</li>
+            <li>Arquivos PNG/JPG/PDF com boa resolução</li>
+          </ul>
+        </div>
+
+        <div class="actions">
+          <button id="btnBack2" type="button" class="secondary">Voltar</button>
+          <button id="btnNext2" type="button" class="primary">Próximo</button>
+        </div>
+
+        <div class="nota">Seus dados estão protegidos com criptografia de ponta a ponta</div>
+      </section>
+
+      <section id="etapa3" class="etapa" style="display:none;">
+        <h2>Confirmação</h2>
+        <p><strong>Revise antes de enviar</strong></p>
+
+        <div class="resumo">
+          <p><strong>Nome:</strong> <span id="res-nome"></span></p>
+          <p><strong>CPF:</strong> <span id="res-cpf"></span></p>
+          <p><strong>E-mail:</strong> <span id="res-email"></span></p>
+          <p><strong>Endereço:</strong> <span id="res-endereco"></span></p>
+
+          <p><strong>Documentos Enviados</strong></p>
+          <ul id="res-docs"></ul>
+        </div>
+
+        <div class="actions">
+          <button id="btnBack3" type="button" class="secondary">Voltar</button>
+          <button id="btnFinish" type="button" class="primary">Finalizar Cadastro</button>
+        </div>
+
+        <div id="final-msg" class="final-msg" role="status" aria-live="polite"></div>
+        <div class="nota">Seus dados estão protegidos com criptografia de ponta a ponta</div>
+      </section>
+    </form>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/validation.js') }}"></script>
+</body>
+</html>
+
